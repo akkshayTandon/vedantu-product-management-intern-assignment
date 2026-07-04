@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedantu PM Intern Assignment - YouTube India DPDP Compliance</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for high-quality corporate icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0d0e;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar for beautiful dashboard lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141517;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2f3136;
+            border-radius: 3px;
+        }
+        /* Slide dimensions maintaining 16:9 ratio aspect-ratio */
+        .slide-aspect {
+            aspect-ratio: 16 / 9;
+        }
+        /* Active thumbnail border pulse */
+        .thumb-active {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+        }
+        /* Printable layout configuration */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-layout {
+                display: block !important;
+                background: #ffffff !important;
+            }
+            .slide-page {
+                page-break-after: always;
+                width: 100%;
+                height: 100vh;
+                display: flex !important;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 40px !important;
+                color: #111111 !important;
+                background-color: #ffffff !important;
+                box-shadow: none !important;
+                border: none !important;
+                aspect-ratio: 16/9;
+            }
+            .slide-page * {
+                color: #111111 !important;
+            }
+            .bg-zinc-900, .bg-zinc-950, .bg-black {
+                background-color: #f4f4f5 !important;
+                border-color: #e4e4e7 !important;
+            }
+            .text-zinc-400, .text-zinc-500 {
+                color: #52525b !important;
+            }
+            .text-red-500 {
+                color: #dc2626 !important;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden text-gray-100">
+
+    <div class="min-h-screen flex flex-col no-print">
+        <!-- Top Sticky Header -->
+        <header class="bg-zinc-950 border-b border-zinc-800 px-6 py-4 sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-red-600 p-2 rounded-lg text-white flex items-center justify-center">
+                    <i class="fa-solid fa-play text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">YouTube India <span class="text-red-500">DPDP Strategy</span></h1>
+                    <p class="text-xs text-zinc-400">Vedantu PM Intern Assignment • Candidate Evaluation Platform</p>
+                </div>
+            </div>
+            <!-- Navigation Tabs -->
+            <div class="flex bg-zinc-900 p-1 rounded-xl border border-zinc-800">
+                <button onclick="switchView('deck')" id="tab-deck" class="px-5 py-2 rounded-lg text-sm font-semibold transition bg-red-600 text-white shadow-lg">
+                    <i class="fa-solid fa-desktop mr-2"></i>Product thinking Deck
+                </button>
+                <button onclick="switchView('prototype')" id="tab-prototype" class="px-5 py-2 rounded-lg text-sm font-semibold transition text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-mobile-screen-button mr-2"></i>Clickable Prototype
+                </button>
+                <button onclick="triggerPrint()" class="px-5 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition">
+                    <i class="fa-solid fa-file-pdf mr-2"></i>Save as PDF
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 flex flex-col xl:flex-row h-[calc(100vh-73px)] overflow-hidden">
+            
+            <!-- Left Navigation Sidebar for Presentation Slides -->
+            <aside id="deck-sidebar" class="w-full xl:w-80 bg-zinc-950 border-r border-zinc-800 flex flex-col h-full overflow-y-auto p-4 gap-3">
+                <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-wider px-2 mb-2">Presentation Slides (9 Pages)</h3>
+                <div class="space-y-2" id="thumbnail-container">
+                    <!-- Dynamic Thumbnails generated via Javascript -->
+                </div>
+            </aside>
+
+            <!-- Center Presentation Canvas -->
+            <section id="deck-canvas-container" class="flex-1 bg-zinc-900 p-4 xl:p-8 flex flex-col justify-between overflow-y-auto">
+                <div class="flex-1 flex items-center justify-center">
+                    <!-- The active 16:9 Presentation Slide -->
+                    <div id="presentation-slide" class="w-full max-w-5xl slide-aspect bg-black rounded-2xl border border-zinc-800 shadow-2xl relative overflow-hidden flex flex-col justify-between p-12 transition-all duration-300">
+                        <!-- Dynamic Slide Content will mount here -->
+                    </div>
+                </div>
+
+                <!-- Slide Control Panel -->
+                <div class="mt-6 flex items-center justify-between max-w-5xl mx-auto w-full bg-zinc-950 px-6 py-4 rounded-xl border border-zinc-800 shadow-md">
+                    <div class="flex items-center gap-2">
+                        <kbd class="px-2 py-1 bg-zinc-800 rounded text-xs text-zinc-400 border border-zinc-700">←</kbd>
+                        <kbd class="px-2 py-1 bg-zinc-800 rounded text-xs text-zinc-400 border border-zinc-700">→</kbd>
+                        <span class="text-xs text-zinc-500 hidden md:inline">Use Arrow keys for navigation</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="prevSlide()" class="p-3 bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800 transition disabled:opacity-40" id="btn-prev">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <span class="text-sm font-semibold tracking-wide" id="slide-index-indicator">Slide 1 of 9</span>
+                        <button onclick="nextSlide()" class="p-3 bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800 transition disabled:opacity-40" id="btn-next-control">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleFullscreen()" class="p-2.5 text-zinc-400 hover:text-white hover:bg-zinc-900 rounded-lg transition" title="View Fullscreen">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Embedded Clickable Mobile Prototype Simulator Section -->
+            <section id="prototype-container" class="hidden flex-1 bg-zinc-900 p-6 flex flex-col lg:flex-row items-center justify-center gap-8 overflow-y-auto">
+                <!-- Device Frame Simulator wrapper -->
+                <div class="relative mx-auto">
+                    <!-- Smartphone Housing Visuals -->
+                    <div class="w-[380px] h-[780px] bg-zinc-950 rounded-[55px] border-[12px] border-zinc-800 shadow-2xl relative overflow-hidden p-3 flex flex-col justify-between">
+                        <!-- Camera Notch Mockup -->
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-40 h-7 bg-zinc-800 rounded-b-2xl z-50 flex items-center justify-center">
+                            <div class="w-3 h-3 bg-black rounded-full mr-2"></div>
+                            <div class="w-12 h-1 bg-zinc-900 rounded"></div>
+                        </div>
+
+                        <!-- Inner Screen Content container -->
+                        <div class="flex-1 bg-black rounded-[42px] overflow-hidden relative flex flex-col pt-6 pb-2 px-4 text-white">
+                            <!-- Status bar -->
+                            <div class="flex justify-between items-center text-xs text-zinc-400 px-3 py-1 mb-2">
+                                <span>YouTube Premium</span>
+                                <div class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-wifi"></i>
+                                    <i class="fa-solid fa-signal"></i>
+                                    <i class="fa-solid fa-battery-three-quarters"></i>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 1: YouTube App Landing with Trigger Prompt -->
+                            <div id="proto-screen-1" class="proto-screen flex-1 flex flex-col justify-between">
+                                <div class="flex-1 flex flex-col justify-center items-center text-center">
+                                    <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center text-white text-4xl mb-4 animate-bounce">
+                                        <i class="fa-brands fa-youtube"></i>
+                                    </div>
+                                    <h2 class="text-xl font-bold tracking-tight mb-2">Welcome Back!</h2>
+                                    <p class="text-xs text-zinc-400 max-w-[240px]">We're building a safer streaming ecosystem in alignment with India's DPDP Act, 2023.</p>
+                                </div>
+                                <div class="space-y-2 mb-4">
+                                    <button onclick="advanceProto(2)" class="w-full py-3 bg-red-600 hover:bg-red-700 font-semibold text-sm rounded-xl transition shadow-lg shadow-red-900/30">
+                                        Let's Get Started <i class="fa-solid fa-arrow-right ml-1"></i>
+                                    </button>
+                                    <p class="text-[10px] text-center text-zinc-500">Takes less than 60 seconds to verify secure ecosystem setup.</p>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 2: Age Declaration & Warning Selector -->
+                            <div id="proto-screen-2" class="proto-screen hidden flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-lg font-bold text-zinc-100 flex items-center gap-2 mb-2">
+                                        <i class="fa-solid fa-cake-candles text-red-500"></i> Verify Your Age
+                                    </h3>
+                                    <p class="text-xs text-zinc-400 leading-relaxed mb-4">Under Section 9 of the DPDP Act, we require verified parental supervision setup for all minor users under the age of 18.</p>
+                                    
+                                    <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Enter Date of Birth</label>
+                                    <input type="date" value="2009-08-15" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent mb-4">
+
+                                    <div class="bg-amber-950/40 border border-amber-900/50 rounded-xl p-3 flex items-start gap-2">
+                                        <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5"></i>
+                                        <p class="text-[11px] text-amber-300 leading-normal">System identifies user as <strong>16 Years Old (Minor Status)</strong>. Transitioning to safe GuardLink privacy defaults.</p>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <button onclick="advanceProto(3)" class="w-full py-3 bg-red-600 hover:bg-red-700 font-semibold text-sm rounded-xl transition">
+                                        Confirm Age Setup
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 3: Clear, Itemized DPDP Privacy Notice -->
+                            <div id="proto-screen-3" class="proto-screen hidden flex-1 flex flex-col justify-between">
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+                                        <h3 class="text-sm font-bold text-zinc-100 uppercase tracking-wider">Bilingual Privacy Notice</h3>
+                                        <span class="text-[10px] bg-red-950 text-red-400 font-bold px-2 py-0.5 rounded-full">Hindi / English</span>
+                                    </div>
+                                    
+                                    <div class="space-y-3 overflow-y-auto max-h-80 pr-1">
+                                        <div class="bg-zinc-900/50 p-2.5 rounded-lg border border-zinc-800">
+                                            <h4 class="text-xs font-bold text-zinc-200">1. Objective of Data Minimization</h4>
+                                            <p class="text-[10px] text-zinc-400 mt-1">We collect search signals purely for immediate context curation. No long-term profiling matrices are built.</p>
+                                        </div>
+                                        <div class="bg-zinc-900/50 p-2.5 rounded-lg border border-zinc-800">
+                                            <h4 class="text-xs font-bold text-zinc-200">2. Active Parental Guardianship</h4>
+                                            <p class="text-[10px] text-zinc-400 mt-1">A secure verification channel with an adult parent or guardian is required to activate premium catalog features.</p>
+                                        </div>
+                                        <div class="bg-zinc-900/50 p-2.5 rounded-lg border border-zinc-800">
+                                            <h4 class="text-xs font-bold text-zinc-200">3. Right to Erasure</h4>
+                                            <p class="text-[10px] text-zinc-400 mt-1">You may delete search histories and configuration preferences cleanly in 1-click at any time.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 mb-4">
+                                    <button onclick="advanceProto(4)" class="w-full py-3 bg-red-600 hover:bg-red-700 font-semibold text-sm rounded-xl transition">
+                                        Proceed to Verification
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 4: Parent Consent Input Options -->
+                            <div id="proto-screen-4" class="proto-screen hidden flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-zinc-100 mb-2">Secure Link to Parent</h3>
+                                    <p class="text-xs text-zinc-400 leading-relaxed mb-4">Provide your parent's linked phone number or Gmail ID to securely dispatch the verification handshake token.</p>
+                                    
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="block text-[10px] font-semibold text-zinc-500 uppercase mb-1">Parent's Registered Mobile Number</label>
+                                            <div class="flex gap-2">
+                                                <span class="bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm text-zinc-300 rounded-lg flex items-center">+91</span>
+                                                <input type="tel" id="parent-phone" placeholder="98765 43210" class="flex-1 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-red-500">
+                                            </div>
+                                        </div>
+                                        <div class="text-center text-xs text-zinc-500">OR</div>
+                                        <div>
+                                            <label class="block text-[10px] font-semibold text-zinc-500 uppercase mb-1">Parent's Google Account Email</label>
+                                            <input type="email" placeholder="rajesh.parent@gmail.com" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-red-500">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-4 space-y-2">
+                                    <button onclick="advanceProto(5)" class="w-full py-3 bg-red-600 hover:bg-red-700 font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-paper-plane"></i> Dispatch Handshake Link
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 5: Parent Side Approvals (Simulating the Handshake) -->
+                            <div id="proto-screen-5" class="proto-screen hidden flex-1 flex flex-col justify-between">
+                                <div class="text-center py-4">
+                                    <div class="w-12 h-12 bg-amber-500/20 text-amber-500 rounded-full flex items-center justify-center text-xl mx-auto mb-3 animate-pulse">
+                                        <i class="fa-solid fa-hourglass-half"></i>
+                                    </div>
+                                    <h3 class="text-sm font-bold text-zinc-100">Simulating Parent-Side Approval</h3>
+                                    <p class="text-[11px] text-zinc-400 mt-2 max-w-[240px] mx-auto">We've dispatched a secure token. Under normal operation, your parent receives an SMS / Email alert on their terminal.</p>
+                                </div>
+
+                                <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-2xl relative shadow-inner">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="w-2 h-2 bg-red-500 rounded-full animate-ping"></span>
+                                        <span class="text-[10px] font-bold text-zinc-400 uppercase">Interactive simulation console</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-300 leading-normal mb-3">Simulate your parent tapping the link below on their independent device:</p>
+                                    <button onclick="advanceProto(6)" class="w-full py-2 bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white rounded-lg border border-zinc-700 transition">
+                                        <i class="fa-solid fa-user-check text-green-500 mr-1"></i> Simulate Parental Approval
+                                    </button>
+                                </div>
+                                <div class="mb-4"></div>
+                            </div>
+
+                            <!-- SCREEN 6: Compliance Validation & Secure Stream Success Screen -->
+                            <div id="proto-screen-6" class="proto-screen hidden flex-1 flex flex-col justify-between">
+                                <div class="flex-1 flex flex-col justify-center items-center text-center">
+                                    <div class="w-16 h-16 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center text-3xl mb-4">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-zinc-100">Ecosystem Secured!</h3>
+                                    <p class="text-xs text-zinc-400 mt-2 max-w-[240px]">GuardLink has safely linked your user profile. Consent status is fully registered with YouTube India compliance registry.</p>
+                                    
+                                    <div class="mt-4 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 flex items-center gap-2 text-[10px] text-green-400 font-mono">
+                                        <i class="fa-solid fa-lock"></i> COMPLIANCE_ID: YT-IN-938102
+                                    </div>
+                                </div>
+                                <div class="space-y-2 mb-4">
+                                    <button onclick="advanceProto(1)" class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 font-semibold text-sm rounded-xl transition">
+                                        <i class="fa-solid fa-rotate-left mr-1"></i> Restart Simulator Flow
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Navigation Indicators for Emulator -->
+                            <div class="flex justify-center items-center mt-3 pt-2 border-t border-zinc-900/50">
+                                <div class="w-28 h-1 bg-zinc-800 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Side Console panel -->
+                <div class="w-full lg:w-96 bg-zinc-950 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between min-h-[500px]">
+                    <div class="space-y-4">
+                        <span class="bg-red-950 text-red-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Interactive Live Monitor</span>
+                        <h3 class="text-xl font-bold tracking-tight">Ecosystem Compliance Telemetry</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">Watch how backend parameters update in real-time as the user interfaces with the GuardLink onboarding emulator on the left.</p>
+                        
+                        <div class="space-y-3 pt-2">
+                            <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 flex justify-between items-center">
+                                <span class="text-xs text-zinc-400">Target User Cohort</span>
+                                <span class="text-xs font-semibold text-zinc-200" id="telemetry-cohort">Under-18 Minor</span>
+                            </div>
+                            <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 flex justify-between items-center">
+                                <span class="text-xs text-zinc-400">Verifiable Parental Consent</span>
+                                <span class="text-xs font-semibold" id="telemetry-consent">NOT_YET_REQUESTED</span>
+                            </div>
+                            <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 flex justify-between items-center">
+                                <span class="text-xs text-zinc-400">Backend Tracking State</span>
+                                <span class="text-xs font-semibold" id="telemetry-tracking">ACTIVE (Default State)</span>
+                            </div>
+                            <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 flex justify-between items-center">
+                                <span class="text-xs text-zinc-400">Compliance Status</span>
+                                <span class="text-xs font-semibold" id="telemetry-compliance">PENDING_APPROVAL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-zinc-800 text-[11px] text-zinc-500 leading-normal">
+                        Developed for the <strong>Product Management Intern (Data &amp; Privacy)</strong> role assignment. Integrates DigiLocker APIs, explicit bilingual consent templates, and backend tracking toggle mechanisms.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- This section is hidden on screen by default, but displays when printed -->
+    <div class="hidden print-layout w-full bg-white text-black">
+        <!-- Slides will be cloned here for clean printing rendering -->
+        <div id="print-slides-target"></div>
+    </div>
+
+    <script>
+        // Full Slide Data Array
+        const slidesData = [
+            {
+                id: 1,
+                title: "Executive Compliance Blueprint",
+                accent: "DPDP Strategy for YouTube India",
+                layout: "title",
+                content: {
+                    h1: "DPDP Compliance Strategy for YouTube India",
+                    subtitle: "Securing Under-18 Minor Consent & Non-Tracking Operations in India",
+                    meta: "Hiring Evaluation • Product Management Intern Candidate Portfolio"
+                }
+            },
+            {
+                id: 2,
+                title: "1. Problem Statement",
+                accent: "Section 9 Mandates & Compliance Risks",
+                layout: "two-column-tiled",
+                content: {
+                    card1Title: "DPDP Act Statutory Context",
+                    card1Body: `<ul>
+                        <li class='mb-2'><strong class='text-red-500'>Section 9 Rule:</strong> Classifies any individual under the age of <strong>18</strong> as a child, requiring explicit Verifiable Parental Consent (VPC).</li>
+                        <li class='mb-2'><strong class='text-red-500'>The Profiling Ban:</strong> Direct statutory prohibition on performing behavioral monitoring, targeted advertisements, or content profiling on minor user profiles.</li>
+                        <li><strong class='text-red-500'>The Risk Horizon:</strong> Severe non-compliance penalties up to <strong>₹250 Crores</strong> for data processing breaches.</li>
+                    </ul>`,
+                    card2Title: "Assumptions & Operational Framing",
+                    card2Body: `<ul>
+                        <li class='mb-2'><strong>Minor Segment:</strong> 13-17 year olds are treated as tech-savvy digital natives who currently bypass standard restrictions by declaring false birth years.</li>
+                        <li class='mb-2'><strong>Verification API:</strong> Secure API parameters exist for real-time authentication hooks (such as Government DigiLocker and OAuth pipelines with Google Pay profiles).</li>
+                    </ul>`
+                }
+            },
+            {
+                id: 3,
+                title: "2. Target Personas",
+                accent: "Designing for Minors and Busy Parents",
+                layout: "two-column-tiled",
+                content: {
+                    card1Title: "The Minor: Aarav (15)",
+                    card1Body: `<ul>
+                        <li class='mb-2'><strong>Context:</strong> Uses YouTube extensively for secondary test prep streams (JEE) and technical coding tutorials.</li>
+                        <li class='mb-2'><strong>Pain Point:</strong> Extreme friction-sensitivity. Hard blocking popups will drive him to seek content alternatives on competing platforms.</li>
+                        <li><strong>Deep Anxiety:</strong> Fear of losing personalized learning playlists and active history structures.</li>
+                    </ul>`,
+                    card2Title: "The Parent: Rajesh (44)",
+                    card2Body: `<ul>
+                        <li class='mb-2'><strong>Context:</strong> Busy working professional; values child safety but gets frustrated by endless configuration prompts.</li>
+                        <li class='mb-2'><strong>Pain Point:</strong> Digital fatigue. Extremely reluctant to upload critical security documents (Aadhaar/PAN) directly inside media players.</li>
+                        <li><strong>Core Need:</strong> Lightweight, trusted, and quick verification mechanisms.</li>
+                    </ul>`
+                }
+            },
+            {
+                id: 4,
+                title: "3. Current Experience Gaps",
+                accent: "Mapping Gap Matrix Against Legislation",
+                layout: "table",
+                content: {
+                    tableRows: [
+                        { feature: "Age Gating Threshold", current: "Bypassed via self-declaration (13+ independent account terms)", dpdp: "Mandated verification boundaries for all individuals under 18", risk: "HIGH — Legal Exposure on Unverified Teens" },
+                        { feature: "Parental Verification", current: "Implicit account assumptions; standard terms verification", dpdp: "Explicit, secure, and Verifiable Parental Consent", risk: "CRITICAL — Section 9 Data Processing Violation" },
+                        { feature: "Ad Target Logic", current: "Behavioral profiling, cookies, and target demographics activated", dpdp: "Absolute prohibition on targeted marketing for minor pools", risk: "HIGH — Non-compliant marketing loops" },
+                        { feature: "Data Portability", current: "Standard complex dashboard toggles buried deep in account submenus", dpdp: "Easy, accessible, bilingual interfaces for erasure & lookup", risk: "MEDIUM — UX configuration shortcomings" }
+                    ]
+                }
+            },
+            {
+                id: 5,
+                title: "4. Solution: GuardLink Framework",
+                accent: "Frictionless Dual-Handshake Authentication",
+                layout: "three-column-grid",
+                content: {
+                    col1Icon: "fa-arrows-spin",
+                    col1Title: "1. Dual Handshake System",
+                    col1Body: "A seamless, multi-device handshake that minimizes teenager resistance. The minor inputs details, and the parent instantly receives a secure verification link via WhatsApp, SMS, or Google Pay integration.",
+                    col2Icon: "fa-shield-halved",
+                    col2Title: "2. Secure Verification Tier",
+                    col2Body: "Offers multiple options: 1-click verification if the parent is already verified in Google's ecosystem, or secure, privacy-preserving validation via integrated DigiLocker API hooks.",
+                    col3Icon: "fa-eye-slash",
+                    col3Title: "3. Zero-Tracking State",
+                    col3Body: "Once confirmed, the account switches instantly behind the scenes. Data collection halts, cookies are wiped, and recommended video streams transition to a safe contextual layout."
+                }
+            },
+            {
+                id: 6,
+                title: "5. Metric Ecosystem",
+                accent: "Quantitative Assessment Framework",
+                layout: "metrics",
+                content: {
+                    bigNumber: "85%",
+                    bigLabel: "North Star Conversion",
+                    details: `<ul>
+                        <li class='mb-3'><i class='fa-solid fa-chart-line text-red-500 mr-2'></i><strong>Supporting Metric 1:</strong> Keep the mean time to complete the parental consent flow under <strong>45 seconds</strong>.</li>
+                        <li class='mb-3'><i class='fa-solid fa-arrow-down text-red-500 mr-2'></i><strong>Supporting Metric 2:</strong> Keep onboarding step-by-step conversion drop-offs below <strong>5%</strong>.</li>
+                        <li class='mb-3'><i class='fa-solid fa-triangle-exclamation text-amber-500 mr-2'></i><strong>Guardrail Metric:</strong> Restrict D7 YouTube app retention drop-offs to less than <strong>2%</strong>.</li>
+                    </ul>`
+                }
+            },
+            {
+                id: 7,
+                title: "6. Success Criteria",
+                accent: "Launch Evaluation Matrix",
+                layout: "two-column-tiled",
+                content: {
+                    card1Title: "Qualitative Target Goals",
+                    card1Body: `<ul>
+                        <li class='mb-3'><i class='fa-solid fa-heart text-red-500 mr-2'></i><strong>Parental Sentiment Spike:</strong> At least an <strong>80% positive index</strong> in post-registration reviews regarding YouTube's safety controls.</li>
+                        <li><i class='fa-solid fa-gavel text-red-500 mr-2'></i><strong>Regulatory Compliance:</strong> Clear legal and product audits showing zero instances of minor behavioral profiling or targeted advertising in the region.</li>
+                    </ul>`,
+                    card2Title: "Quantitative Delivery Gates",
+                    card2Body: `<ul>
+                        <li class='mb-3'><i class='fa-solid fa-users text-red-500 mr-2'></i><strong>Consent Backlog Clearing:</strong> Successfully onboarding <strong>over 85% of active minors</strong> in the regional pilot within the first 60 days.</li>
+                        <li><i class='fa-solid fa-globe text-red-500 mr-2'></i><strong>Multi-language Performance:</strong> Maintaining high verification rates (>95%) across non-metropolitan hubs via localized languages.</li>
+                    </ul>`
+                }
+            },
+            {
+                id: 8,
+                title: "7. Diagnostic Thinking",
+                accent: "Root Cause Analysis (RCA) Framework",
+                layout: "three-column-grid",
+                content: {
+                    col1Icon: "fa-triangle-exclamation",
+                    col1Title: "Phase 1: External API Outages",
+                    col1Body: "We instantly audit external dependencies. If the North Star metric drops, we check for a sudden latency spike or high failure rates in SMS OTP gateways or DigiLocker systems.",
+                    col2Icon: "fa-user-slash",
+                    col2Title: "Phase 2: Funnel Friction",
+                    col2Body: "We analyze step-by-step conversion data. If users are dropping off right at the identity prompt, it indicates that the design layout or security request is causing friction.",
+                    col3Icon: "fa-mask",
+                    col3Title: "Phase 3: Age-Spoofing Trends",
+                    col3Body: "We monitor behavioral shifts. If a sudden drop in minor accounts coincides with a spike in 'adult' accounts, it suggests teenagers are actively bypassing the verification step."
+                }
+            },
+            {
+                id: 9,
+                title: "8. Rollout & Risk Management",
+                accent: "Phased Cohort Deployment Strategy",
+                layout: "two-column-tiled",
+                content: {
+                    card1Title: "Strategic Deployment Schedule",
+                    card1Body: `<ul>
+                        <li class='mb-2'><strong>Phase 1 (Alpha):</strong> Internal testing with employees' children to ensure technical reliability.</li>
+                        <li class='mb-2'><strong>Phase 2 (Pilot):</strong> 1% state-level release in Karnataka to test local integration points.</li>
+                        <li><strong>Phase 3 (Production Scaling):</strong> Gradual countrywide expansion from 10% to 100% over 4 weeks.</li>
+                    </ul>`,
+                    card2Title: "Risks, Gaps, &amp; Trade-offs",
+                    card2Body: `<ul>
+                        <li class='mb-2'><strong class='text-red-500'>Revenue Risk:</strong> Minor-ad revenue will temporarily drop due to non-behavioral tracking. This trade-off is accepted to ensure full legal compliance.</li>
+                        <li><strong class='text-red-500'>Friction Trade-off:</strong> Some drop-off is inevitable with extra steps, but we minimize this with instant ecosystem checks.</li>
+                    </ul>`
+                }
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        // Initialize Application
+        window.onload = function() {
+            buildThumbnails();
+            renderActiveSlide();
+            buildPrintSlides();
+            
+            // Listen for arrow key triggers
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'ArrowRight') {
+                    nextSlide();
+                } else if (event.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+        };
+
+        // Tab views switcher routing logic
+        function switchView(view) {
+            const tabDeck = document.getElementById('tab-deck');
+            const tabProto = document.getElementById('tab-prototype');
+            
+            const deckSidebar = document.getElementById('deck-sidebar');
+            const deckCanvas = document.getElementById('deck-canvas-container');
+            const protoContainer = document.getElementById('prototype-container');
+
+            if (view === 'deck') {
+                tabDeck.className = "px-5 py-2 rounded-lg text-sm font-semibold transition bg-red-600 text-white shadow-lg";
+                tabProto.className = "px-5 py-2 rounded-lg text-sm font-semibold transition text-zinc-400 hover:text-white";
+                
+                deckSidebar.classList.remove('hidden');
+                deckCanvas.classList.remove('hidden');
+                protoContainer.classList.add('hidden');
+            } else if (view === 'prototype') {
+                tabProto.className = "px-5 py-2 rounded-lg text-sm font-semibold transition bg-red-600 text-white shadow-lg";
+                tabDeck.className = "px-5 py-2 rounded-lg text-sm font-semibold transition text-zinc-400 hover:text-white";
+                
+                deckSidebar.classList.add('hidden');
+                deckCanvas.classList.add('hidden');
+                protoContainer.classList.remove('hidden');
+            }
+        }
+
+        // Build navigation sidebar thumbnails dynamically
+        function buildThumbnails() {
+            const container = document.getElementById('thumbnail-container');
+            container.innerHTML = '';
+            
+            slidesData.forEach((slide, idx) => {
+                const thumb = document.createElement('button');
+                thumb.id = `thumb-${idx}`;
+                thumb.className = `w-full text-left bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl p-3 transition flex items-start gap-3 ${idx === currentSlideIndex ? 'thumb-active' : ''}`;
+                thumb.onclick = () => selectSlide(idx);
+                
+                thumb.innerHTML = `
+                    <span class="bg-zinc-800 text-zinc-400 text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold shrink-0">${slide.id}</span>
+                    <div class="overflow-hidden">
+                        <h4 class="text-xs font-bold text-gray-200 truncate">${slide.title}</h4>
+                        <p class="text-[10px] text-zinc-500 truncate mt-0.5">${slide.accent}</p>
+                    </div>
+                `;
+                container.appendChild(thumb);
+            });
+        }
+
+        // Handle Active Slide selection
+        function selectSlide(index) {
+            currentSlideIndex = index;
+            
+            // Highlight active thumbnail
+            document.querySelectorAll('#thumbnail-container button').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('thumb-active');
+                } else {
+                    btn.classList.remove('thumb-active');
+                }
+            });
+
+            renderActiveSlide();
+        }
+
+        // Forward controller
+        function nextSlide() {
+            if (currentSlideIndex < slidesData.length - 1) {
+                selectSlide(currentSlideIndex + 1);
+            }
+        }
+
+        // Backward controller
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                selectSlide(currentSlideIndex - 1);
+            }
+        }
+
+        // Compile and render the slide layouts based on structured data
+        function renderActiveSlide() {
+            const slide = slidesData[currentSlideIndex];
+            const displayArea = document.getElementById('presentation-slide');
+            const indicator = document.getElementById('slide-index-indicator');
+
+            // Set state variables
+            indicator.innerText = `Slide ${slide.id} of ${slidesData.length}`;
+            document.getElementById('btn-prev').disabled = currentSlideIndex === 0;
+            document.getElementById('btn-next-control').disabled = currentSlideIndex === slidesData.length - 1;
+
+            let htmlContent = '';
+
+            // Layout structural routing
+            if (slide.layout === 'title') {
+                htmlContent = `
+                    <div class="flex-1 flex flex-col justify-center items-center text-center px-12 py-8">
+                        <div class="bg-red-600/10 text-red-500 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6 border border-red-500/20">
+                            Vedantu Hiring Assignment
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-black text-white leading-tight max-w-4xl">${slide.content.h1}</h1>
+                        <p class="text-zinc-400 text-lg mt-4 max-w-2xl leading-relaxed">${slide.content.subtitle}</p>
+                        <div class="h-px w-24 bg-red-600 my-8"></div>
+                        <p class="text-zinc-500 text-xs font-semibold tracking-widest uppercase">${slide.content.meta}</p>
+                    </div>
+                `;
+            } else if (slide.layout === 'two-column-tiled') {
+                htmlContent = `
+                    <div class="w-full flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
+                        <div>
+                            <span class="text-red-500 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                            <h2 class="text-2xl font-bold mt-1 text-white">${slide.title}</h2>
+                        </div>
+                        <span class="text-xs text-zinc-500 font-bold">YouTube India Strategy</span>
+                    </div>
+                    <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                        <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-base font-bold text-zinc-200 border-b border-zinc-800 pb-2 mb-3 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>${slide.content.card1Title}
+                                </h3>
+                                <div class="text-xs text-zinc-400 leading-relaxed">${slide.content.card1Body}</div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-base font-bold text-zinc-200 border-b border-zinc-800 pb-2 mb-3 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>${slide.content.card2Title}
+                                </h3>
+                                <div class="text-xs text-zinc-400 leading-relaxed">${slide.content.card2Body}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'table') {
+                let rowsHtml = '';
+                slide.content.tableRows.forEach(row => {
+                    rowsHtml += `
+                        <tr class="border-b border-zinc-800/60 hover:bg-zinc-950/40 transition">
+                            <td class="py-3.5 px-4 text-xs font-bold text-zinc-200">${row.feature}</td>
+                            <td class="py-3.5 px-4 text-xs text-zinc-400">${row.current}</td>
+                            <td class="py-3.5 px-4 text-xs text-zinc-300 font-medium">${row.dpdp}</td>
+                            <td class="py-3.5 px-4 text-xs"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${row.risk.includes('CRITICAL') ? 'bg-red-950 text-red-400 border border-red-900/30' : 'bg-zinc-800 text-zinc-400'}">${row.risk}</span></td>
+                        </tr>
+                    `;
+                });
+                htmlContent = `
+                    <div class="w-full flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
+                        <div>
+                            <span class="text-red-500 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                            <h2 class="text-2xl font-bold mt-1 text-white">${slide.title}</h2>
+                        </div>
+                        <span class="text-xs text-zinc-500 font-bold">Compliance Matrix</span>
+                    </div>
+                    <div class="flex-1 overflow-x-auto bg-zinc-950 border border-zinc-800 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-zinc-900/50 border-b border-zinc-800">
+                                    <th class="py-3 px-4 text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Product Scope</th>
+                                    <th class="py-3 px-4 text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Current Setup</th>
+                                    <th class="py-3 px-4 text-[10px] font-bold text-zinc-400 uppercase tracking-wider">DPDP Compliance Requirement</th>
+                                    <th class="py-3 px-4 text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Gap Severity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (slide.layout === 'three-column-grid') {
+                htmlContent = `
+                    <div class="w-full flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
+                        <div>
+                            <span class="text-red-500 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                            <h2 class="text-2xl font-bold mt-1 text-white">${slide.title}</h2>
+                        </div>
+                        <span class="text-xs text-zinc-500 font-bold">Security Framework</span>
+                    </div>
+                    <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                        <div class="bg-zinc-950 border border-zinc-850 rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 bg-red-600/10 border border-red-500/20 text-red-500 rounded-xl flex items-center justify-center text-lg">
+                                    <i class="fa-solid ${slide.content.col1Icon}"></i>
+                                </div>
+                                <h3 class="text-sm font-bold text-zinc-200">${slide.content.col1Title}</h3>
+                                <p class="text-xs text-zinc-400 leading-normal">${slide.content.col1Body}</p>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-850 rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 bg-red-600/10 border border-red-500/20 text-red-500 rounded-xl flex items-center justify-center text-lg">
+                                    <i class="fa-solid ${slide.content.col2Icon}"></i>
+                                </div>
+                                <h3 class="text-sm font-bold text-zinc-200">${slide.content.col2Title}</h3>
+                                <p class="text-xs text-zinc-400 leading-normal">${slide.content.col2Body}</p>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-850 rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 bg-red-600/10 border border-red-500/20 text-red-500 rounded-xl flex items-center justify-center text-lg">
+                                    <i class="fa-solid ${slide.content.col3Icon}"></i>
+                                </div>
+                                <h3 class="text-sm font-bold text-zinc-200">${slide.content.col3Title}</h3>
+                                <p class="text-xs text-zinc-400 leading-normal">${slide.content.col3Body}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'metrics') {
+                htmlContent = `
+                    <div class="w-full flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
+                        <div>
+                            <span class="text-red-500 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                            <h2 class="text-2xl font-bold mt-1 text-white">${slide.title}</h2>
+                        </div>
+                        <span class="text-xs text-zinc-500 font-bold">Telemetry Targets</span>
+                    </div>
+                    <div class="flex-1 grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+                        <div class="md:col-span-2 bg-zinc-950 border border-zinc-800 rounded-2xl p-8 flex flex-col justify-center items-center text-center h-full">
+                            <span class="text-sm font-bold text-red-500 uppercase tracking-widest mb-2">${slide.content.bigLabel}</span>
+                            <div class="text-6xl md:text-7xl font-black text-white tracking-tighter">${slide.content.bigNumber}</div>
+                            <div class="h-1 w-16 bg-red-600 my-4"></div>
+                            <p class="text-[10px] text-zinc-500 max-w-[180px] leading-normal">Of under-18 target cohorts successfully validated in the regional phase</p>
+                        </div>
+                        <div class="md:col-span-3 bg-zinc-950 border border-zinc-800 rounded-2xl p-6 h-full flex flex-col justify-center">
+                            <h3 class="text-base font-bold text-zinc-300 border-b border-zinc-800 pb-2 mb-4">Supporting Objectives</h3>
+                            <div class="text-xs text-zinc-400 space-y-2 leading-relaxed">${slide.content.details}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            displayArea.innerHTML = htmlContent;
+        }
+
+        // Generate independent print layouts on initialization
+        function buildPrintSlides() {
+            const printTarget = document.getElementById('print-slides-target');
+            printTarget.innerHTML = '';
+
+            slidesData.forEach(slide => {
+                const page = document.createElement('div');
+                page.className = "slide-page p-12 bg-white text-black mb-8 border border-gray-300 rounded";
+                
+                let contentHtml = '';
+                if (slide.layout === 'title') {
+                    contentHtml = `
+                        <div class="h-full flex flex-col justify-between">
+                            <div class="text-red-600 font-bold uppercase text-xs tracking-wider">Hiring Assignment • Vedantu</div>
+                            <div class="my-auto py-12 text-center">
+                                <h1 class="text-4xl font-extrabold text-black leading-tight mb-4">${slide.content.h1}</h1>
+                                <p class="text-gray-600 text-lg max-w-2xl mx-auto">${slide.content.subtitle}</p>
+                            </div>
+                            <div class="text-gray-400 text-[10px] uppercase tracking-wider">${slide.content.meta}</div>
+                        </div>
+                    `;
+                } else if (slide.layout === 'two-column-tiled') {
+                    contentHtml = `
+                        <div class="flex flex-col h-full justify-between">
+                            <div class="border-b border-gray-200 pb-3 mb-4">
+                                <span class="text-red-600 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                                <h2 class="text-2xl font-bold text-black mt-1">${slide.title}</h2>
+                            </div>
+                            <div class="grid grid-cols-2 gap-6 my-auto">
+                                <div class="border border-gray-300 rounded-lg p-5">
+                                    <h3 class="font-bold text-gray-800 border-b border-gray-200 pb-2 mb-3">${slide.content.card1Title}</h3>
+                                    <div class="text-xs text-gray-600">${slide.content.card1Body}</div>
+                                </div>
+                                <div class="border border-gray-300 rounded-lg p-5">
+                                    <h3 class="font-bold text-gray-800 border-b border-gray-200 pb-2 mb-3">${slide.content.card2Title}</h3>
+                                    <div class="text-xs text-gray-600">${slide.content.card2Body}</div>
+                                </div>
+                            </div>
+                            <div class="text-gray-400 text-[9px] mt-4 uppercase">YouTube India Data Compliance Blueprints</div>
+                        </div>
+                    `;
+                } else if (slide.layout === 'table') {
+                    let rows = '';
+                    slide.content.tableRows.forEach(row => {
+                        rows += `
+                            <tr class="border-b border-gray-200">
+                                <td class="py-2.5 px-3 font-bold text-gray-800 text-xs">${row.feature}</td>
+                                <td class="py-2.5 px-3 text-gray-600 text-xs">${row.current}</td>
+                                <td class="py-2.5 px-3 text-black text-xs font-medium">${row.dpdp}</td>
+                                <td class="py-2.5 px-3 text-xs text-red-600 font-semibold">${row.risk}</td>
+                            </tr>
+                        `;
+                    });
+                    contentHtml = `
+                        <div class="flex flex-col h-full justify-between">
+                            <div class="border-b border-gray-200 pb-3 mb-4">
+                                <span class="text-red-600 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                                <h2 class="text-2xl font-bold text-black mt-1">${slide.title}</h2>
+                            </div>
+                            <table class="w-full text-left border-collapse my-auto border border-gray-300 rounded">
+                                <thead>
+                                    <tr class="bg-gray-100 border-b border-gray-300">
+                                        <th class="py-2 px-3 text-[10px] font-bold uppercase text-gray-700">Scope</th>
+                                        <th class="py-2 px-3 text-[10px] font-bold uppercase text-gray-700">Current</th>
+                                        <th class="py-2 px-3 text-[10px] font-bold uppercase text-gray-700">DPDP Mandate</th>
+                                        <th class="py-2 px-3 text-[10px] font-bold uppercase text-gray-700">Severity</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rows}
+                                </tbody>
+                            </table>
+                            <div class="text-gray-400 text-[9px] mt-4 uppercase">YouTube India Data Compliance Blueprints</div>
+                        </div>
+                    `;
+                } else if (slide.layout === 'three-column-grid') {
+                    contentHtml = `
+                        <div class="flex flex-col h-full justify-between">
+                            <div class="border-b border-gray-200 pb-3 mb-4">
+                                <span class="text-red-600 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                                <h2 class="text-2xl font-bold text-black mt-1">${slide.title}</h2>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 my-auto">
+                                <div class="border border-gray-300 rounded p-4">
+                                    <h3 class="font-bold text-sm text-gray-800 mb-2">${slide.content.col1Title}</h3>
+                                    <p class="text-xs text-gray-600">${slide.content.col1Body}</p>
+                                </div>
+                                <div class="border border-gray-300 rounded p-4">
+                                    <h3 class="font-bold text-sm text-gray-800 mb-2">${slide.content.col2Title}</h3>
+                                    <p class="text-xs text-gray-600">${slide.content.col2Body}</p>
+                                </div>
+                                <div class="border border-gray-300 rounded p-4">
+                                    <h3 class="font-bold text-sm text-gray-800 mb-2">${slide.content.col3Title}</h3>
+                                    <p class="text-xs text-gray-600">${slide.content.col3Body}</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-400 text-[9px] mt-4 uppercase">YouTube India Data Compliance Blueprints</div>
+                        </div>
+                    `;
+                } else if (slide.layout === 'metrics') {
+                    contentHtml = `
+                        <div class="flex flex-col h-full justify-between">
+                            <div class="border-b border-gray-200 pb-3 mb-4">
+                                <span class="text-red-600 text-xs font-bold uppercase tracking-wider">${slide.accent}</span>
+                                <h2 class="text-2xl font-bold text-black mt-1">${slide.title}</h2>
+                            </div>
+                            <div class="grid grid-cols-5 gap-6 my-auto items-center">
+                                <div class="col-span-2 border border-gray-300 rounded-lg p-6 text-center">
+                                    <span class="text-[10px] text-gray-500 font-bold uppercase tracking-widest block mb-1">${slide.content.bigLabel}</span>
+                                    <div class="text-5xl font-black text-red-600">${slide.content.bigNumber}</div>
+                                </div>
+                                <div class="col-span-3 border border-gray-300 rounded-lg p-5">
+                                    <h3 class="font-bold text-gray-800 border-b border-gray-200 pb-2 mb-3">Key Targets</h3>
+                                    <div class="text-xs text-gray-600">${slide.content.details}</div>
+                                </div>
+                            </div>
+                            <div class="text-gray-400 text-[9px] mt-4 uppercase">YouTube India Data Compliance Blueprints</div>
+                        </div>
+                    `;
+                }
+
+                page.innerHTML = contentHtml;
+                printTarget.appendChild(page);
+            });
+        }
+
+        // Trigger safe Native Print View and direct download setup
+        function triggerPrint() {
+            window.print();
+        }
+
+        // Interactive Fullscreen Presentation Mode triggers
+        function toggleFullscreen() {
+            const element = document.getElementById('presentation-slide');
+            if (!document.fullscreenElement) {
+                element.requestFullscreen().catch(err => {
+                    alert(`Error trying to enable fullscreen mode: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Clickable Mobile Prototype Simulator routing
+        function advanceProto(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.proto-screen').forEach(scr => {
+                scr.classList.add('hidden');
+            });
+            // Display active target
+            document.getElementById(`proto-screen-${screenId}`).classList.remove('hidden');
+
+            // Telemetry values mapping
+            const telCohort = document.getElementById('telemetry-cohort');
+            const telConsent = document.getElementById('telemetry-consent');
+            const telTracking = document.getElementById('telemetry-tracking');
+            const telCompliance = document.getElementById('telemetry-compliance');
+
+            if (screenId === 1) {
+                telCohort.innerText = "Under-18 Minor";
+                telConsent.innerText = "NOT_YET_REQUESTED";
+                telConsent.className = "text-xs font-semibold text-zinc-200";
+                telTracking.innerText = "ACTIVE (Default State)";
+                telTracking.className = "text-xs font-semibold text-zinc-200";
+                telCompliance.innerText = "PENDING_APPROVAL";
+                telCompliance.className = "text-xs font-semibold text-zinc-200";
+            } else if (screenId === 2) {
+                telCohort.innerText = "Under-18 Minor (Aarav, 15)";
+            } else if (screenId === 3) {
+                telConsent.innerText = "NOTICE_DELIVERED";
+                telConsent.className = "text-xs font-semibold text-amber-500";
+            } else if (screenId === 5) {
+                telConsent.innerText = "HANDSHAKE_LINK_Pushed";
+                telConsent.className = "text-xs font-semibold text-amber-500";
+                telCompliance.innerText = "AWAITING_GUARDIAN_SIGNATURE";
+                telCompliance.className = "text-xs font-semibold text-amber-500";
+            } else if (screenId === 6) {
+                telConsent.innerText = "VERIFIED_ACTIVE";
+                telConsent.className = "text-xs font-semibold text-green-500";
+                telTracking.innerText = "DISABLED (Compliant Zero-Track Mode)";
+                telTracking.className = "text-xs font-semibold text-green-500";
+                telCompliance.innerText = "YT-IN-938102 (COMPLIANT)";
+                telCompliance.className = "text-xs font-semibold text-green-500";
+            }
+        }
+    </script>
+</body>
+</html>
